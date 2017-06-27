@@ -67,10 +67,11 @@ public class ClientDao {
     }
 	
 	@SuppressWarnings({ "rawtypes", "unchecked" })
-	public List<Client> getClients(){
+	public List<Client> getClients(List<String> status){
 		
 		Session session = SessionUtil.getSessionFactory().openSession();
-		Query query = session.createQuery("FROM Client ORDER BY name ASC");
+		Query query = session.createQuery("FROM Client WHERE status IN :status ORDER BY name ASC");
+		query.setParameter("status",status);
         List<Client> clients = query.getResultList();
         session.close();
         return clients;
@@ -95,6 +96,7 @@ public class ClientDao {
         
         client.setName(bean.getName());
         client.setLocation(bean.getLocation());
+        client.setStatus(bean.getStatus());
         client.setNotes(bean.getNotes());       
         
         session.save(client);
@@ -109,6 +111,7 @@ public class ClientDao {
         client.setId(bean.getId());
         client.setName(bean.getName());
         client.setLocation(bean.getLocation());
+        client.setStatus(bean.getStatus());
         client.setNotes(bean.getNotes());       
         
         session.update(client);
