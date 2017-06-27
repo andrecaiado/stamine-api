@@ -16,6 +16,22 @@
         <servlet-name>Staminé Web API</servlet-name>
         <url-pattern>/webapi/*</url-pattern>
     </servlet-mapping>
+    <security-constraint>
+         <web-resource-collection>
+             <web-resource-name>*</web-resource-name>
+             <url-pattern>/webapi/*</url-pattern>
+         </web-resource-collection>
+         <auth-constraint>
+             <role-name>stamine-user-role</role-name> 
+         </auth-constraint>
+    </security-constraint>
+    <login-config>
+        <auth-method>BASIC</auth-method>
+        <realm-name>default</realm-name>
+    </login-config>
+  	<security-role>
+        <role-name>stamine-user-role</role-name>
+    </security-role>
     
     <filter>
 	  <filter-name>CorsFilter</filter-name>
