@@ -19,18 +19,22 @@ public class Client {
 	@Column(name="location")
 	private String location;
 	
+	@Column(name="status")
+	private String status;
+	
 	@Column(name="notes")
 	private String notes;
 	
 	public Client() {
 		// TODO Auto-generated constructor stub
 	}
-
-	public Client(int id, String name, String location, String notes) {
+	
+	public Client(int id, String name, String location, String status, String notes) {
 		super();
 		this.id = id;
 		this.name = name;
 		this.location = location;
+		this.status = status;
 		this.notes = notes;
 	}
 
@@ -56,6 +60,14 @@ public class Client {
 
 	public void setLocation(String location) {
 		this.location = location;
+	}
+
+	public String getStatus() {
+		return status;
+	}
+
+	public void setStatus(String status) {
+		this.status = status;
 	}
 
 	public String getNotes() {

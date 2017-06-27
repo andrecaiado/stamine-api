@@ -13,6 +13,7 @@ import javax.ws.rs.PUT;
 import javax.ws.rs.Path;
 import javax.ws.rs.PathParam;
 import javax.ws.rs.Produces;
+import javax.ws.rs.QueryParam;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
@@ -30,14 +31,15 @@ public class Clients {
 
     @GET
     @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
-    public List<Client> getAllClients() throws JsonGenerationException, JsonMappingException, IOException {
+    public List<Client> getAllClients(
+    		@QueryParam("status") List<String> status) throws JsonGenerationException, JsonMappingException, IOException {
     	
     	List<Client> clients = new ArrayList<>();
     	
 		ClientDao clientDao = new ClientDao();
 		
 		try {
-			clients = clientDao.getClients();
+			clients = clientDao.getClients(status);
 			return clients;
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
@@ -71,10 +73,12 @@ public class Clients {
     public Response addClient(
     		@FormParam("name") String name, 
     		@FormParam("location") String location,
+    		@FormParam("status") String status,
     		@FormParam("notes") String notes) {
 		Client client = new Client();
 		client.setName(name);
 		client.setLocation(location);
+		client.setStatus(status);
 		client.setNotes(notes);
 		
 		ClientDao clientDao = new ClientDao();
@@ -96,6 +100,7 @@ public class Clients {
     		@FormParam("id") int id,
     		@FormParam("name") String name, 
     		@FormParam("location") String location,
+    		@FormParam("status") String status,
     		@FormParam("notes") String notes) {
     	
     	ClientDao clientDao = new ClientDao();
@@ -103,6 +108,7 @@ public class Clients {
     	Client client = clientDao.getClientById(id);
     	client.setName(name);
 		client.setLocation(location);
+		client.setStatus(status);
 		client.setNotes(notes);
 		
 		try {
