@@ -54,6 +54,7 @@ public class Appointments {
 	    Date date2 = null;
 	    
 		try {
+			
 			date1 = formatter.parse(date1Str);
 			date2 = formatter.parse(date2Str);
 			

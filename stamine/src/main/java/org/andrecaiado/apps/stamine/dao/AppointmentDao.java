@@ -73,7 +73,7 @@ public class AppointmentDao {
 	public List<Appointment> getAppointmentsListByDateAsc(List<String> status, List<String> categories, Date date1, Date date2){
 		
 		Session session = SessionUtil.getSessionFactory().openSession();
-		Query query = session.createQuery("FROM Appointment WHERE status IN :status AND id_service IN (SELECT id FROM ServiceCatalog WHERE category IN :categories) AND date >=:param1 AND date <= :param2 ORDER BY date ASC");
+		Query query = session.createQuery("FROM Appointment WHERE status IN :status AND id_service IN (SELECT id FROM ServiceCatalog WHERE category IN :categories) AND date(date) >= date(:param1) AND date(date) <= date(:param2) ORDER BY date ASC");
 		query.setParameter("status", status);
 		query.setParameter("categories",categories);
 		query.setParameter("param1",date1);
@@ -88,7 +88,7 @@ public class AppointmentDao {
 	public List<Appointment> getAppointmentsListByDateDesc(List<String> status, List<String> categories, Date date1, Date date2){
 		
 		Session session = SessionUtil.getSessionFactory().openSession();
-		Query query = session.createQuery("FROM Appointment WHERE status IN :status AND id_service IN (SELECT id FROM ServiceCatalog WHERE category IN :categories) AND date >=:param1 AND date <= :param2 ORDER BY date DESC");
+		Query query = session.createQuery("FROM Appointment WHERE status IN :status AND id_service IN (SELECT id FROM ServiceCatalog WHERE category IN :categories) AND DATE(date) >= DATE(:param1) AND DATE(date) <= DATE(:param2) ORDER BY date DESC");
 		query.setParameter("status", status);
 		query.setParameter("categories",categories);
 		query.setParameter("param1",date1);
@@ -103,7 +103,7 @@ public class AppointmentDao {
 	public long getAppointmentsQty(List<String> status, List<String> categories, Date date1, Date date2){
 		
 		Session session = SessionUtil.getSessionFactory().openSession();
-		Query query = session.createQuery("SELECT COUNT(*) FROM Appointment WHERE status IN :status AND id_service IN (SELECT id FROM ServiceCatalog WHERE category IN :categories) AND date >=:param1 AND date <= :param2");
+		Query query = session.createQuery("SELECT COUNT(*) FROM Appointment WHERE status IN :status AND id_service IN (SELECT id FROM ServiceCatalog WHERE category IN :categories) AND DATE(date) >= DATE(:param1) AND DATE(date) <= DATE(:param2)");
 		query.setParameter("status", status);
 		query.setParameter("categories",categories);
 		query.setParameter("param1",date1);
@@ -118,7 +118,7 @@ public class AppointmentDao {
 	public double getAppointmentsTotalValue(List<String> status, List<String> categories, Date date1, Date date2){
 		
 		Session session = SessionUtil.getSessionFactory().openSession();
-		Query query = session.createQuery("SELECT COALESCE(SUM(total),0) FROM Appointment WHERE status IN :status AND id_service IN (SELECT id FROM ServiceCatalog WHERE category IN :categories) AND date >=:param1 AND date <= :param2 ORDER BY date DESC");
+		Query query = session.createQuery("SELECT COALESCE(SUM(total),0) FROM Appointment WHERE status IN :status AND id_service IN (SELECT id FROM ServiceCatalog WHERE category IN :categories) AND date(date) >= date(:param1) AND date(date) <= date(:param2) ORDER BY date DESC");
 		query.setParameter("status", status);
 		query.setParameter("categories",categories);
 		query.setParameter("param1",date1);
