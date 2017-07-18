@@ -130,6 +130,18 @@ public class AppointmentDao {
 	}
 	
 	@SuppressWarnings({ "rawtypes", "unchecked" })
+	public List<Integer> getAppointmentsYears(List<String> status, List<String> categories){
+		
+		Session session = SessionUtil.getSessionFactory().openSession();
+		Query query = session.createQuery("SELECT Year(date) as Year FROM Appointment WHERE status IN :status AND id_service IN (SELECT id FROM ServiceCatalog WHERE category IN :categories) GROUP BY Year(date) ORDER BY Year DESC");
+		query.setParameter("status", status);
+		query.setParameter("categories",categories);
+		List<Integer> appointments = query.getResultList();
+        session.close();
+        return appointments;
+	}
+	
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public List<Appointment> getAppointmentsByClient(int id){
 		
 		Session session = SessionUtil.getSessionFactory().openSession();

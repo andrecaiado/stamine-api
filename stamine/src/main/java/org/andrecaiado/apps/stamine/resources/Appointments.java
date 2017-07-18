@@ -109,6 +109,26 @@ public class Appointments {
 		
     }
     
+    @GET
+    @Path("/years")
+    @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
+    public List<Integer> getAppointmentsYears(
+    		@QueryParam("status") List<String> status,
+    		@QueryParam("categories") List<String> categories) throws JsonGenerationException, JsonMappingException, IOException {
+    	
+    	List<Integer> years = new ArrayList<>();
+    	AppointmentDao appointmentDao = new AppointmentDao();
+		
+		try {
+			years = appointmentDao.getAppointmentsYears(status, categories);
+			return years;
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return null;
+		}
+
+    }
+    
     @POST
     @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
     @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")

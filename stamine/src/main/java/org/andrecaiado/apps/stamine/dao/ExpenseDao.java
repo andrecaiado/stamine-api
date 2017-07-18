@@ -107,6 +107,17 @@ public class ExpenseDao {
         return total;
         
 	}
+
+	@SuppressWarnings({ "rawtypes", "unchecked" })
+	public List<Integer> getExpensesYears(List<String> categories){
+		
+		Session session = SessionUtil.getSessionFactory().openSession();
+		Query query = session.createQuery("SELECT Year(date) as Year FROM Expense WHERE category IN :categories GROUP BY Year(date) ORDER BY Year DESC");
+		query.setParameter("categories",categories);
+		List<Integer> appointments = query.getResultList();
+        session.close();
+        return appointments;
+	}
 	
 	private void addExpense(Session session, Expense bean){
 		

@@ -19,6 +19,7 @@ import javax.ws.rs.QueryParam;
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 
+import org.andrecaiado.apps.stamine.dao.AppointmentDao;
 import org.andrecaiado.apps.stamine.dao.ExpenseDao;
 import org.andrecaiado.apps.stamine.model.Expense;
 import org.joda.time.DateTime;
@@ -76,6 +77,25 @@ public class Expenses {
 			return null;
 		}
 		
+    }
+    
+    @GET
+    @Path("/years")
+    @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
+    public List<Integer> getExpensesYears(
+    		@QueryParam("categories") List<String> categories) throws JsonGenerationException, JsonMappingException, IOException {
+    	
+    	List<Integer> years = new ArrayList<>();
+    	ExpenseDao expenseDao = new ExpenseDao();
+		
+		try {
+			years = expenseDao.getExpensesYears(categories);
+			return years;
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return null;
+		}
+
     }
     
     @POST
