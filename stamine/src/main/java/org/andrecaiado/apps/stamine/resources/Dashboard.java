@@ -60,6 +60,84 @@ public class Dashboard {
     }
     
     @GET
+    @Path("/appointmentsvaluesyearly")
+    @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
+    public Object getAppointmentsValuesYearly(
+    		@QueryParam("year") int year) throws JsonGenerationException, JsonMappingException, IOException {
+    	
+    	AppointmentDao appointmentDao = new AppointmentDao();
+    	Object values;
+		
+		try {
+			values = appointmentDao.getAppointmentsValuesForDashboardYearly(year);
+			return values;
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return null;
+		}
+		
+    }
+    
+    @GET
+    @Path("/appointmentsvaluesmonthly")
+    @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
+    public Object getAppointmentsValuesMonthly(
+    		@QueryParam("year") int year,
+    		@QueryParam("month") int month) throws JsonGenerationException, JsonMappingException, IOException {
+    	
+    	AppointmentDao appointmentDao = new AppointmentDao();
+    	Object values;
+		
+		try {
+			values = appointmentDao.getAppointmentsValuesForDashboardMonthy(year, month);
+			return values;
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return null;
+		}
+		
+    }
+    
+    @GET
+    @Path("/expensesvaluesyearly")
+    @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
+    public Object getExpensesValuesYearly(
+    		@QueryParam("year") int year) throws JsonGenerationException, JsonMappingException, IOException {
+    	
+    	ExpenseDao expenseDao = new ExpenseDao();
+    	Object values;
+		
+		try {
+			values = expenseDao.getExpensesValuesForDashboardYearly(year);
+			return values;
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return null;
+		}
+		
+    }
+    
+    @GET
+    @Path("/expensesvaluesmonthly")
+    @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
+    public Object getExpensesValuesMonthly(
+    		@QueryParam("year") int year,
+    		@QueryParam("month") int month) throws JsonGenerationException, JsonMappingException, IOException {
+    	
+    	ExpenseDao expenseDao = new ExpenseDao();
+    	Object values;
+		
+		try {
+			values = expenseDao.getExpensesValuesForDashboardMonthly(year,month);
+			return values;
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+			return null;
+		}
+		
+    }
+    
+    @GET
     @Path("/expensestotalvalue")
     @Produces(MediaType.APPLICATION_JSON + ";charset=utf-8")
     public Double getExpensesTotalValue(
