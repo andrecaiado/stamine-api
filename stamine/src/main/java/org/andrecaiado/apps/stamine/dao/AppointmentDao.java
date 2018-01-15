@@ -207,8 +207,9 @@ public class AppointmentDao {
 				+ " ,SUM(CASE WHEN month(date) = 12 and id_service IN (SELECT id FROM ServiceCatalog WHERE category = 'DEP') THEN total ELSE 0 END) as dec_dep"
 
 				+ " ,SUM(total) as total_app"
-				+ " FROM Appointment WHERE Year(date) = :year");
+				+ " FROM Appointment WHERE Year(date) = :year AND status = :status");
 		query.setParameter("year", year);
+		query.setParameter("status", "0");
 		Object values = query.getResultList();
         session.close();
         return values;
@@ -224,9 +225,10 @@ public class AppointmentDao {
 				+ " ,SUM(CASE WHEN id_service IN (SELECT id FROM ServiceCatalog WHERE category = 'CAB') THEN total ELSE 0 END) as cab"
 				+ " ,SUM(CASE WHEN id_service IN (SELECT id FROM ServiceCatalog WHERE category = 'DEP') THEN total ELSE 0 END) as dep"
 
-				+ " FROM Appointment WHERE Year(date) = :year and Month(date) = :month");
+				+ " FROM Appointment WHERE Year(date) = :year AND Month(date) = :month AND status = :status");
 		query.setParameter("year", year);
 		query.setParameter("month", month);
+		query.setParameter("status", "0");
 		Object values = query.getResultList();
         session.close();
         return values;
