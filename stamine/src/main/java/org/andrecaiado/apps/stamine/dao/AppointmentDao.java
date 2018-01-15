@@ -209,7 +209,7 @@ public class AppointmentDao {
 				+ " ,SUM(total) as total_app"
 				+ " FROM Appointment WHERE Year(date) = :year AND status = :status");
 		query.setParameter("year", year);
-		query.setParameter("status", "0");
+		query.setParameter("status", "1");
 		Object values = query.getResultList();
         session.close();
         return values;
@@ -228,7 +228,7 @@ public class AppointmentDao {
 				+ " FROM Appointment WHERE Year(date) = :year AND Month(date) = :month AND status = :status");
 		query.setParameter("year", year);
 		query.setParameter("month", month);
-		query.setParameter("status", "0");
+		query.setParameter("status", "1");
 		Object values = query.getResultList();
         session.close();
         return values;
